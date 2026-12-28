@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "frostclient",
+  "version": "1.0.0",
+  "name": "Frost Client",
+  "environment": "client",
+  "entrypoints": { "client": ["frost.FrostClient"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4", "fabric-api": "*", "java": ">=25" }
+}

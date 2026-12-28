@@ -42,9 +42,9 @@ public class FrostClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        hudKey = key("key.frost.hud", InputConstants.H);
-        zoomKey = key("key.frost.zoom", InputConstants.C);
-        brightKey = key("key.frost.bright", InputConstants.G);
+        hudKey = key("key.frost.hud", InputConstants.getKey("key.keyboard.h").getValue());
+        zoomKey = key("key.frost.zoom", InputConstants.getKey("key.keyboard.c").getValue());
+        brightKey = key("key.frost.bright", InputConstants.getKey("key.keyboard.g").getValue());
         menuKey = key("key.frost.menu", InputConstants.getKey("key.keyboard.right.shift").getValue());
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("frostclient", "hud"), this::draw);

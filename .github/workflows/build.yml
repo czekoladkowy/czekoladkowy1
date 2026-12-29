@@ -5,16 +5,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 25
+          java-version: 21
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 9.8.0
-      - run: gradle build
-        working-directory: frost-client
+          gradle-version: 8.12.1
+      - run: unzip -o frost-1214.zip && cd frost-1214 && gradle build
       - uses: actions/upload-artifact@v4
         with:
-          name: frost-client
-          path: frost-client/build/libs/*.jar
+          name: frost-1214
+          path: frost-1214/build/libs/*.jar
